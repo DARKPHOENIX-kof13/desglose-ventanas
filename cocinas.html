@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#001233">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<title>DEGLO-MAX · Cocinas 3D</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e2e5ea;--ac:#0b6bcb;--acx:#fff;--warn:#fff4d6;--warnt:#6b4b00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1318;--card:#181e26;--tx:#e8ecf2;--mut:#9aa5b4;--bd:#2a3340;--ac:#4a9df0;--acx:#07121f;--warn:#33280a;--warnt:#f3d98b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1318;--card:#181e26;--tx:#e8ecf2;--mut:#9aa5b4;--bd:#2a3340;--ac:#4a9df0;--acx:#07121f;--warn:#33280a;--warnt:#f3d98b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:18px 16px 6px;max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}h1 small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+main{max-width:1100px;margin:auto;padding:10px 16px 40px;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){main{grid-template-columns:340px 1fr}.full{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px}
+h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.r3{grid-template-columns:1fr 1fr 1fr}
+.seg{display:flex;gap:6px}.seg button{flex:1}
+button{padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+button.on,button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+button.sm{padding:5px 9px;font-size:13px}
+a.lnk{color:var(--ac);text-decoration:none;font-weight:600;padding:8px 4px}
+.warn{background:var(--warn);color:var(--warnt);border-radius:10px;padding:9px 12px;font-size:13px;margin:8px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mut{color:var(--mut)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:14px}
+#wrap{position:relative;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:linear-gradient(#e9eef5,#cfd8e3);touch-action:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #wrap{background:linear-gradient(#1b2430,#10161e)}}
+#cv{display:block;width:100%}
+#ph{width:100%;border:1px solid var(--bd);border-radius:10px;cursor:crosshair;display:block;max-width:900px}
+</style>
+</head>
+<body>
+<header>
+<div style="display:flex;align-items:center;gap:12px"><img src="icons/icon-192.png" width="44" height="44" alt="DEGLO-MAX" style="border-radius:10px;flex:none">
+<h1>DEGLO-MAX · Cocinas 3D<small>Medidas, fotos y gabinetes en 3D (prueba 1)</small></h1></div>
+<div style="display:flex;gap:10px;align-items:center"><a class="lnk" href="gabinetes.html">Gabinetes →</a><a class="lnk" href="index.html">← Ventanas</a><div class="seg" id="units" style="width:170px"></div></div>
+</header>
+<main>
+<section class="card">
+<h2>Cuarto</h2>
+<div class="row r3"><div><label>Ancho (<span class="u"></span>)</label><input id="rW" type="text" inputmode="text" autocomplete="off"></div>
+<div><label>Largo (<span class="u"></span>)</label><input id="rD" type="text" inputmode="text" autocomplete="off"></div>
+<div><label>Alto (<span class="u"></span>)</label><input id="rH" type="text" inputmode="text" autocomplete="off"></div></div>
+<div class="mut" style="font-size:12px;margin-top:6px">Paredes: Norte (fondo), Sur (frente), Oeste (izquierda) y Este (derecha).</div>
+<h2 style="margin-top:16px">Agregar gabinete</h2>
+<div class="row"><div><label>Tipo</label><select id="cT"><option value="base">Bajo</option><option value="wall">Alto de pared</option><option value="tall">Columna</option></select></div>
+<div><label>Pared</label><select id="cP"><option value="N">Norte</option><option value="S">Sur</option><option value="W">Oeste</option><option value="E">Este</option></select></div></div>
+<div class="row r3"><div><label>Ancho</label><input id="cW" type="text" inputmode="text" autocomplete="off"></div>
+<div><label>Alto</label><input id="cH" type="text" inputmode="text" autocomplete="off"></div>
+<div><label>Fondo</label><input id="cD" type="text" inputmode="text" autocomplete="off"></div></div>
+<div class="row"><div><label>Altura desde el piso</label><input id="cE" type="text" inputmode="text" autocomplete="off"></div>
+<div><label>Puertas</label><select id="cN"><option value="0">Automático</option><option value="1">1</option><option value="2">2</option></select></div></div>
+<div class="row"><div><label>Relleno de puertas</label><select id="cF"><option value="vidrio">Vidrio</option><option value="panel">Panel</option></select></div><div style="display:flex;align-items:end"><button class="pri" id="bAdd" style="width:100%">Agregar</button></div></div>
+<h2 style="margin-top:16px">Gabinetes (<span id="cnt">0</span>)</h2>
+<div id="list"></div>
+<div class="acts"><button id="bCopy">Copiar lista</button><button id="bDemo">Ejemplo</button><button id="bClear">Vaciar</button></div>
+<h2 style="margin-top:16px">Aditamentos (<span id="ecnt">0</span>)</h2>
+<div class="row"><div><label>Tipo</label><select id="eT"></select></div><div><label>Pared</label><select id="eP"><option value="N">Norte</option><option value="S">Sur</option><option value="W">Oeste</option><option value="E">Este</option></select></div></div>
+<div class="row r3"><div><label>Desde la esquina Oeste o Norte</label><input id="eS" type="text" inputmode="text" autocomplete="off"></div><div><label>Ancho</label><input id="eW" type="text" inputmode="text" autocomplete="off"></div><div><label>Alto</label><input id="eH" type="text" inputmode="text" autocomplete="off"></div></div>
+<div class="row r3"><div><label>Fondo</label><input id="eD" type="text" inputmode="text" autocomplete="off"></div><div><label>Altura del piso</label><input id="eE" type="text" inputmode="text" autocomplete="off"></div><div style="display:flex;align-items:end"><button class="pri" id="eAdd" style="width:100%">Agregar</button></div></div>
+<div id="elist"></div>
+<div class="acts"><button id="eClr">Quitar aditamentos</button></div>
+</section>
+<section class="card">
+<h2>Vista 3D</h2>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<div id="nogl" class="warn" hidden>Tu navegador no puede mostrar 3D. Prueba con Chrome o Edge actualizados.</div>
+<div class="acts" style="margin-top:8px"><button class="sm" data-v="p">Perspectiva</button><button class="sm" data-v="t">Superior</button><button class="sm" data-v="f">Frontal</button><button class="sm" data-v="l">Lateral</button><label style="display:inline-flex;align-items:center;gap:6px;margin:0 0 0 6px"><input id="cDet" type="checkbox" style="width:auto" checked> Detalle de perfiles</label></div>
+<div class="mut" style="font-size:12px;margin-top:6px">Arrastra para girar. Rueda del mouse o pellizco para acercar.</div>
+</section>
+<section class="card full">
+<h2>Foto → modelo 3D (medir y trazar aditamentos)</h2>
+<div class="warn">Sirve para estimar medidas de una pared fotografiada de frente. La perspectiva y la distorsión del lente dan errores de varios por ciento, así que toma siempre las medidas finales con cinta en obra.</div>
+<div class="row" style="max-width:560px"><div><label>1. Sube la foto</label><input id="pf" type="file" accept="image/*"></div>
+<div><label>2. Medida conocida en la foto (<span class="u"></span>)</label><input id="pk" type="text" inputmode="text" placeholder="ej. 36 (ancho de una puerta)" autocomplete="off"></div></div>
+<div class="mut" id="pmsg" style="margin:8px 0">Sube una foto, escribe una medida conocida y marca sus dos extremos. Después marca los dos extremos de lo que quieras medir.</div>
+<div class="row r3" style="max-width:720px;margin:8px 0"><div><label>Aditamento a trazar</label><select id="pT"></select></div><div><label>Pared que fotografiaste</label><select id="pPd"><option value="N">Norte</option><option value="S">Sur</option><option value="W">Oeste</option><option value="E">Este</option></select></div><div style="display:flex;align-items:end;gap:6px;flex-wrap:wrap"><button id="pOrg">Marcar origen</button><button id="pTr" class="pri">Trazar</button><button id="pMe">Medir</button></div></div>
+<div class="acts" style="margin:0 0 8px"><button class="pri" id="pView">Ver en 3D</button><button id="pAI" hidden>Analizar foto con IA</button><label style="display:inline-flex;align-items:center;gap:6px;margin:0"><input id="pShow" type="checkbox" style="width:auto" checked> Mostrar la foto sobre la pared en 3D</label></div>
+<div class="mut" style="font-size:12px;margin-bottom:8px">Flujo: 1) calibra con una medida conocida. 2) Pulsa Marcar origen y toca la esquina izquierda de la pared, a la altura del piso. 3) Pulsa Trazar y toca dos esquinas opuestas de cada aditamento. Se agrega al cuarto con su posición, tamaño y altura, y los gabinetes lo evitan.</div>
+<div id="pwarn" class="warn" hidden></div>
+<canvas id="ph" width="900" height="520"></canvas>
+<div id="pres" style="margin-top:8px"></div>
+<div class="acts"><button id="pCal">Calibrar de nuevo</button><button id="pClr">Borrar medidas</button></div>
+</section>
+</main>
+<div class="mut" style="text-align:center;font-size:12px;padding:0 0 18px">DEGLO-MAX · Cocinas 3D · prueba 1</div>
+<script src="three.min.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const frac=mm=>{const t=Math.round(Math.abs(mm)/25.4*16),w=Math.floor(t/16),r=t%16,g=r?gcd(r,16):1;return(mm<0?"-":"")+(r?(w?w+" ":"")+r/g+"/"+16/g:""+w)+'"'};
+const num=s=>{s=String(s).replace(/["\u201d\u2033]/g,"").replace(",",".").replace("-"," ").trim();if(!s)return 0;let t=0;for(const p of s.split(/\s+/)){if(p.includes("/")){const[a,b]=p.split("/");t+=(parseFloat(a)||0)/(parseFloat(b)||1)}else t+=parseFloat(p)||0}return t};
+const UF={mm:1,cm:10,pulg:25.4};
+let S={unit:"pulg",W:3600,D:3000,H:2400,items:[],els:[],nid:1};
+try{const r=JSON.parse(localStorage.getItem("coc")||"null");if(r)Object.assign(S,r)}catch(e){}
+S.els=S.els||[];
+const save=()=>{try{localStorage.setItem("coc",JSON.stringify(S))}catch(e){}};
+const toMM=s=>num(s)*UF[S.unit];
+const show=mm=>S.unit==="pulg"?frac(mm).replace('"',""):S.unit==="cm"?String(+(mm/10).toFixed(1)):String(Math.round(mm));
+const fmt=mm=>S.unit==="pulg"?frac(mm):S.unit==="cm"?(mm/10).toFixed(1)+" cm":Math.round(mm)+" mm";
+const TY={base:{n:"Bajo",w:600,h:720,d:600,e:0},wall:{n:"Alto",w:600,h:700,d:320,e:1400},tall:{n:"Columna",w:600,h:2100,d:600,e:0}};
+const WN={N:"Norte",S:"Sur",W:"Oeste",E:"Este"};
+const ET={ventana:{n:"Ventana",w:1200,h:1100,d:40,e:1000},puerta:{n:"Puerta",w:900,h:2100,d:40,e:0},refri:{n:"Refrigerador",w:900,h:1800,d:700,e:0},estufa:{n:"Estufa",w:760,h:900,d:650,e:0},fregadero:{n:"Fregadero",w:800,h:160,d:500,e:750},lavaplatos:{n:"Lavaplatos",w:600,h:850,d:600,e:0},campana:{n:"Campana",w:760,h:500,d:450,e:1500},obst:{n:"Obstáculo",w:300,h:2400,d:300,e:0}};
+$("eT").innerHTML=$("pT").innerHTML=Object.entries(ET).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
+/*LAYOUT_START*/
+function wallPos(S,p,s,w,d){
+ if(p==="N")return{x:s+w/2,z:d/2,ry:0};
+ if(p==="S")return{x:s+w/2,z:S.D-d/2,ry:Math.PI};
+ if(p==="W")return{x:d/2,z:s+w/2,ry:Math.PI/2};
+ return{x:S.W-d/2,z:s+w/2,ry:-Math.PI/2};
+}
+function layout(S){
+ const out=[],els=S.els||[],dN=Math.max(0,...S.items.filter(c=>c.p==="N").map(c=>c.d)),dW=Math.max(0,...S.items.filter(c=>c.p==="W").map(c=>c.d));
+ for(const p of["N","S","W","E"]){const A0=p==="N"?0:p==="S"?dW:dN,AC={f:A0,w:A0};const wl=(p==="N"||p==="S")?S.W:S.D,E=els.filter(x=>x.p===p);
+  S.items.filter(c=>c.p===p).forEach(c=>{
+   const k0=c.t==="wall"?"w":"f";let acc=AC[k0],skip=false;
+   for(let k=0;k<50;k++){const hit=E.find(x=>acc<x.s+x.w-1&&acc+c.w>x.s+1&&(c.e||0)<x.e+x.h-1&&(c.e||0)+c.h>x.e+1);if(!hit)break;acc=hit.s+hit.w;skip=true}
+   const q=wallPos(S,p,acc,c.w,c.d);
+   out.push({c,x:q.x,z:q.z,ry:q.ry,start:acc,skip,over:acc+c.w>wl+1});AC[k0]=acc+c.w});}
+ return out;
+}
+/*LAYOUT_END*/
+let scene,cam,R,grp,dirty=true;const V={th:.55,ph:1.05,r:6000,t:[1800,600,1500]};
+function box(w,h,d,col,op){const m=new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op});return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m)}
+function edges(m,col){const l=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:col||0x2b3440}));m.add(l);return m}
+function cabinet(c){
+ const g=new THREE.Group(),y0=c.e||0,body=edges(box(c.w,c.h,c.d,0xc9d1da,1),0x55616e);body.position.set(0,y0+c.h/2,0);g.add(body);
+ const n=c.n||(c.w>650?2:1),dw=c.w/n,th=18,glass=c.f!=="panel";
+ for(let i=0;i<n;i++){
+  const door=edges(box(dw-4,c.h-4,th,glass?0x7ec8ee:0xe7ebef,glass?.45:1),0x2b3440);
+  door.position.set(-c.w/2+dw*(i+.5),y0+c.h/2,c.d/2+th/2);g.add(door);
+  const hd=box(10,Math.min(220,c.h*.3),14,0x333b45,1);hd.position.set(-c.w/2+dw*(i+(n===2?(i?.12:.88):.9)),y0+c.h/2+(c.t==="base"?c.h*.25:0),c.d/2+th+7);g.add(hd);}
+ if(c.t==="base"){const top=box(c.w,30,c.d+20,0x3a3f47,1);top.position.set(0,c.h+15,10);g.add(top)}
+ return g;
+}
+function element(x){
+ const g=new THREE.Group(),{w,h,d,e,t}=x,cy=e+h/2,M=(c,o)=>new THREE.MeshLambertMaterial({color:c,transparent:(o||1)<1,opacity:o||1});
+ const B=(bw,bh,bd,c,o,px,py,pz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),M(c,o));m.position.set(px,py,pz);g.add(m);return m};
+ const ed=m=>{m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x2b3440})));return m};
+ if(t==="ventana"){ed(B(w,h,d,0xf2f2f2,1,0,cy,0));B(w-80,h-80,d+6,0x9fd4f2,.45,0,cy,0);B(10,h-80,d+8,0xf2f2f2,1,0,cy,0)}
+ else if(t==="puerta"){ed(B(w,h,d,0x8b5e3c,1,0,cy,0));B(30,30,40,0xd0d5da,1,w/2-70,e+1000,d/2+20)}
+ else if(t==="refri"){ed(B(w,h,d,0xdfe3e8,1,0,cy,0));B(w-6,5,d+2,0x555a60,1,0,e+h*.65,0);B(14,h*.22,20,0x9aa3ad,1,w/2-50,e+h*.82,d/2+10)}
+ else if(t==="estufa"){ed(B(w,h,d,0x2f3640,1,0,cy,0));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([i,j])=>{const r=Math.min(w,d)*.14,q=new THREE.Mesh(new THREE.CylinderGeometry(r,r,6,16),M(0x111111));q.position.set(i*w*.22,e+h+3,j*d*.22);g.add(q)})}
+ else if(t==="fregadero"){ed(B(w,h,d,0xaab4bf,1,0,cy,0));B(w*.8,6,d*.7,0x5a6672,1,0,e+h+1,0)}
+ else if(t==="lavaplatos"){ed(B(w,h,d,0xc7ced6,1,0,cy,0));B(w-40,60,10,0x555a60,1,0,e+h-80,d/2+5)}
+ else if(t==="campana"){ed(B(w,h,d,0x8f98a3,1,0,cy,0))}
+ else ed(B(w,h,d,0x9aa0a6,1,0,cy,0));
+ return g;
+}
+let phTex=null;
+function photoPlane(){
+ if(!img||!scl||!org||!$("pShow").checked)return;
+ const cv=$("ph"),p=$("pPd").value||"N",wl=(p==="N"||p==="S")?S.W:S.D,w=cv.width*scl,h=cv.height*scl;
+ if(!phTex||!phTex.userData||phTex.userData.src!==img){const tc=document.createElement("canvas"),k=Math.min(1,1024/(img.width||1024));tc.width=Math.max(1,Math.round((img.width||1024)*k));tc.height=Math.max(1,Math.round((img.height||768)*k));tc.getContext("2d").drawImage(img,0,0,tc.width,tc.height);phTex=new THREE.CanvasTexture(tc);phTex.userData={src:img}}
+ const sc=(p==="N"||p==="E")?(cv.width/2-org[0])*scl:wl-(cv.width/2-org[0])*scl,yc=(org[1]-cv.height/2)*scl,q=wallPos(S,p,sc-w/2,w,2);
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:phTex,side:THREE.DoubleSide,transparent:true,opacity:.92}));
+ m.position.set(q.x,yc,q.z);m.rotation.y=q.ry;grp.add(m);
+}
+function pwarn(t){const e=$("pwarn");e.textContent=t||"";e.hidden=!t}
+function autoFit(){if(!img)return;const cv=$("ph"),p=$("pPd").value||"N",wl=(p==="N"||p==="S")?S.W:S.D;scl=wl/cv.width;org=[0,cv.height];calOk=false;cal=null}
+function focusWall(p){const W=S.W,D=S.D,H=S.H,m=Math.max(W,D),f={N:{t:[W/2,H*.4,0],th:0},S:{t:[W/2,H*.4,D],th:Math.PI},W:{t:[0,H*.4,D/2],th:Math.PI/2},E:{t:[W,H*.4,D/2],th:-Math.PI/2}}[p]||{t:[W/2,H*.4,0],th:0};V.t=f.t;V.th=f.th;V.ph=1.45;V.r=m*1.1;dirty=true}
+function cabinetD(c){
+ const g=new THREE.Group(),y0=c.e||0,pw=25.4,pd=20,AL=c.m==="tradicional"?0xf1f3f5:0xaab4bf,G=0x7ec8ee,PN=0xe7ebef,w=c.w,h=c.h,d=c.d,nC=Math.max(1,c.nC||1),nE=c.nE!==undefined?c.nE:(c.t==="tall"?3:1);
+ const cw=(w-(nC+1)*pw)/nC,ch=h-2*pw,dep=d-2*pw,zf=d/2-pw/2,zb=-d/2+pw/2;
+ if(cw<=0||dep<=0||ch<=0)return cabinet(c);
+ const B=(bw,bh,bd,col,op,x,y,z,e)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op}));m.position.set(x,y,z);if(e)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x3a4553})));g.add(m)};
+ for(let i=0;i<=nC;i++){const x=-w/2+pw/2+i*(cw+pw);B(pw,h,pw,AL,1,x,y0+h/2,zf,1);B(pw,h,pw,AL,1,x,y0+h/2,zb,1);[y0+pw/2,y0+h-pw/2].forEach(y=>B(pw,pw,dep,AL,1,x,y,0,1))}
+ for(let i=0;i<nC;i++){const xc=-w/2+pw+i*(cw+pw)+cw/2;
+  [y0+pw/2,y0+h-pw/2].forEach(y=>[zf,zb].forEach(z=>B(cw,pw,pw,AL,1,xc,y,z,1)));
+  for(let k=1;k<=nE;k++)B(cw-6,c.sh==="panel"?16:6,dep-6,c.sh==="panel"?PN:G,c.sh==="panel"?1:.5,xc,y0+pw+k*ch/(nE+1),0,1);
+  if(c.bk==="panel")B(cw,ch,4,PN,1,xc,y0+h/2,zb-pw/2+2,1)}
+ const sl=c.m==="tradicional"&&c.tp==="corrediza";
+ if(c.m==="tradicional"){B(6,ch,dep,0xdfe6ee,1,-w/2+pw/2,y0+h/2,0,0);B(6,ch,dep,0xdfe6ee,1,w/2-pw/2,y0+h/2,0,0);B(w-2*pw,6,dep,0xdfe6ee,1,0,y0+h-pw/2,0,0);B(w-2*pw,6,dep,0xdfe6ee,1,0,y0+pw/2,0,0)}
+ if(sl)for(let i=0;i<nC;i++){const x0=-w/2+pw+i*(cw+pw),dw2=(cw+25)/2,dh2=ch-30,dy=y0+h/2;
+  B(cw,8,24,0x8993a0,1,x0+cw/2,y0+pw+4,d/2-pw-6,0);B(cw,8,24,0x8993a0,1,x0+cw/2,y0+h-pw-4,d/2-pw-6,0);
+  for(let k=0;k<2;k++){const dx=x0+k*(cw-dw2)+dw2/2,zk=d/2-pw-6+(k?-22:0);
+   B(pd,dh2,pd,AL,1,dx-dw2/2+pd/2,dy,zk,1);B(pd,dh2,pd,AL,1,dx+dw2/2-pd/2,dy,zk,1);B(dw2-2*pd,pd,pd,AL,1,dx,dy-dh2/2+pd/2,zk,1);B(dw2-2*pd,pd,pd,AL,1,dx,dy+dh2/2-pd/2,zk,1);
+   B(dw2-2*pd,dh2-2*pd,5,c.f==="panel"?PN:0x1b2a38,c.f==="panel"?1:.8,dx,dy,zk,0);
+   B(10,110,6,0x555d66,1,dx+(k?-1:1)*(dw2/2-pd-6),dy,zk+pd/2+3,0)}}
+ const n=sl?0:c.m==="tradicional"?2*nC:(c.n||(w>650?2:1)),dw=w/n-3,dh=h-3,glass=c.f!=="panel",zz=d/2+pd/2+2;
+ for(let i=0;i<n;i++){const dx=-w/2+w/n*(i+.5);
+  B(pd,dh,pd,AL,1,dx-dw/2+pd/2,y0+h/2,zz,1);B(pd,dh,pd,AL,1,dx+dw/2-pd/2,y0+h/2,zz,1);B(dw-2*pd,pd,pd,AL,1,dx,y0+pd/2+1.5,zz,1);B(dw-2*pd,pd,pd,AL,1,dx,y0+h-pd/2-1.5,zz,1);
+  B(dw-2*pd,dh-2*pd,5,c.m==="tradicional"&&glass?0x1b2a38:(glass?G:PN),c.m==="tradicional"&&glass?.8:(glass?.4:1),dx,y0+h/2,zz,0);
+  if(c.m==="tradicional"){const bar=new THREE.Mesh(new THREE.CylinderGeometry(6,6,Math.min(260,dh*.55),12),new THREE.MeshLambertMaterial({color:0xc9ced4}));bar.position.set(dx+(i%2===0?1:-1)*(dw/2-pd-6),y0+h/2,zz+pd/2+14);g.add(bar)}else B(10,Math.min(200,h*.25),12,0x333b45,1,dx+(n===1||i%2===0?1:-1)*(dw/2-pd-8),y0+h/2+(c.t==="base"?h*.25:0),zz+pd/2+6,0)}
+ if(c.t==="base"){const top=new THREE.Mesh(new THREE.BoxGeometry(w,30,d+20),new THREE.MeshLambertMaterial({color:0x3a3f47}));top.position.set(0,h+15,10);g.add(top)}
+ return g;
+}
+function build(){
+ if(!scene)return;
+ if(grp)scene.remove(grp);grp=new THREE.Group();
+ const{W,D,H}=S,fl=box(W,10,D,0xdfe4ea,1);fl.position.set(W/2,-5,D/2);grp.add(fl);
+ [[W,H,10,W/2,H/2,-5],[W,H,10,W/2,H/2,D+5],[10,H,D,-5,H/2,D/2],[10,H,D,W+5,H/2,D/2]].forEach(a=>{const w=box(a[0],a[1],a[2],0xbfc9d6,.12);w.position.set(a[3],a[4],a[5]);grp.add(w)});
+ layout(S).forEach(L=>{const g=($("cDet").checked?cabinetD:cabinet)(L.c);g.position.set(L.x,0,L.z);g.rotation.y=L.ry;grp.add(g)});
+ S.els.forEach(x=>{const q=wallPos(S,x.p,x.s,x.w,x.d),g=element(x);g.position.set(q.x,0,q.z);g.rotation.y=q.ry;grp.add(g)});
+ photoPlane();
+ scene.add(grp);V.t=[W/2,H*.3,D/2];dirty=true;
+}
+function camUpdate(){
+ const[tx,ty,tz]=V.t;cam.position.set(tx+V.r*Math.sin(V.ph)*Math.sin(V.th),ty+V.r*Math.cos(V.ph),tz+V.r*Math.sin(V.ph)*Math.cos(V.th));cam.lookAt(tx,ty,tz);
+}
+function frame(){if(!R)return;if(dirty){dirty=false;camUpdate();R.render(scene,cam)}requestAnimationFrame(frame)}
+function resize(){if(!R)return;const w=$("wrap").clientWidth,h=Math.round(w*(w>600?.62:.9));R.setSize(w,h,false);$("cv").style.height=h+"px";cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+function view(k){const m=Math.max(S.W,S.D);V.r=m*1.7;({p:()=>{V.th=.55;V.ph=1.05},t:()=>{V.th=0;V.ph=.01;V.r=m*1.5},f:()=>{V.th=0;V.ph=1.45;V.r=m*1.5},l:()=>{V.th=Math.PI/2;V.ph=1.45;V.r=m*1.5}})[k]();dirty=true}
+function init3d(){
+ if(typeof THREE==="undefined"){$("nogl").hidden=false;$("nogl").textContent="No se pudo cargar el motor 3D.";return}
+ try{R=new THREE.WebGLRenderer({canvas:$("cv"),antialias:true,alpha:true})}catch(e){$("nogl").hidden=false;return}
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(40,1.5,50,60000);
+ scene.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(2000,5000,3000);scene.add(dl);
+ R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ const el=$("cv"),P=new Map();let last=0;
+ el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])});
+ el.addEventListener("pointerup",e=>P.delete(e.pointerId));el.addEventListener("pointercancel",e=>P.delete(e.pointerId));
+ el.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);
+  if(P.size===1){V.th-=(e.clientX-o[0])*.008;V.ph=Math.min(1.5,Math.max(.01,V.ph-(e.clientY-o[1])*.008))}
+  else if(P.size===2){const q=[...P.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);V.r=Math.min(40000,Math.max(500,V.r*d0/Math.max(d1,1)))}
+  P.set(e.pointerId,[e.clientX,e.clientY]);dirty=true});
+ el.addEventListener("wheel",e=>{e.preventDefault();V.r=Math.min(40000,Math.max(500,V.r*(e.deltaY>0?1.1:.9)));dirty=true},{passive:false});
+ window.addEventListener("resize",resize);resize();view("p");build();frame();
+}
+function renderUI(){
+ document.querySelectorAll(".u").forEach(e=>e.textContent=S.unit);
+ document.querySelectorAll("#units button").forEach(b=>b.classList.toggle("on",b.dataset.u===S.unit));
+ $("rW").value=show(S.W);$("rD").value=show(S.D);$("rH").value=show(S.H);
+ $("cnt").textContent=S.items.length;renderEls();
+ const L=layout(S);
+ $("list").innerHTML=S.items.length?S.items.map((c,i)=>{const o=L.find(x=>x.c===c);return`<div class="item"><span><b>${TY[c.t].n}</b> · ${WN[c.p]} · ${fmt(c.w)} × ${fmt(c.h)} × ${fmt(c.d)}${c.t==="wall"?" · a "+fmt(c.e):""}${o&&o.skip?" · evita aditamento":""}${o&&o.over?'<span style="color:#d33"> · se sale de la pared</span>':""}</span><span style="white-space:nowrap"><button class="sm" data-a="up" data-i="${i}">↑</button> <button class="sm" data-a="dn" data-i="${i}">↓</button> <button class="sm" data-a="rm" data-i="${i}">✕</button></span></div>`}).join(""):"<div class='mut'>Aún no hay gabinetes.</div>";
+ document.querySelectorAll("#list button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,a=b.dataset.a,it=S.items;if(a==="rm")it.splice(i,1);else{const j=a==="up"?i-1:i+1;if(j>=0&&j<it.length)[it[i],it[j]]=[it[j],it[i]]}change()});
+}
+function change(){renderUI();build();save()}
+function defaults(){const t=TY[$("cT").value];$("cW").value=show(t.w);$("cH").value=show(t.h);$("cD").value=show(t.d);$("cE").value=show(t.e)}
+$("units").innerHTML=["mm","cm","pulg"].map(u=>`<button data-u="${u}">${u}</button>`).join("");
+document.querySelectorAll("#units button").forEach(b=>b.onclick=()=>{S.unit=b.dataset.u;renderUI();defaults();drawPh()});
+[["rW","W"],["rD","D"],["rH","H"]].forEach(([i,k])=>$(i).onchange=e=>{const v=toMM(e.target.value);if(v>500)S[k]=v;renderUI();build();save()});
+$("cT").onchange=defaults;
+$("bAdd").onclick=()=>{const w=toMM($("cW").value),h=toMM($("cH").value),d=toMM($("cD").value);if(!(w>100&&h>100&&d>100))return;const t=$("cT").value;S.items.push({id:S.nid++,t,p:$("cP").value,w,h,d,e:t==="wall"?toMM($("cE").value):0,n:+$("cN").value,f:$("cF").value});change()};
+$("bClear").onclick=()=>{S.items=[];S.els=[];change()};
+$("bDemo").onclick=()=>{const mk=(t,p,w)=>({id:S.nid++,t,p,w,h:TY[t].h,d:TY[t].d,e:TY[t].e,n:0,f:"vidrio"});S.items=[mk("tall","N",600),mk("base","N",900),mk("base","N",600),mk("base","N",600),mk("wall","N",900),mk("wall","N",600),mk("base","W",600),mk("base","W",900),mk("wall","W",600)];const E=(t,p,s,w,e)=>({id:S.nid++,t,p,s,w,h:ET[t].h,d:ET[t].d,e:e===undefined?ET[t].e:e});S.els=[E("fregadero","N",700,800),E("ventana","N",2300,1200),E("puerta","S",300,900),E("refri","W",2100,900)];change()};
+$("bCopy").onclick=async()=>{const t="Cocina "+fmt(S.W)+" × "+fmt(S.D)+" × "+fmt(S.H)+"\n"+S.items.map((c,i)=>`${i+1}. ${TY[c.t].n} (${WN[c.p]}): ${fmt(c.w)} × ${fmt(c.h)} × ${fmt(c.d)}${c.t==="wall"?", a "+fmt(c.e):""}`).join("\n");const t2=t+(S.els.length?"\n\nAditamentos:\n"+S.els.map((x,i)=>`${i+1}. ${ET[x.t].n} (${WN[x.p]}): desde ${fmt(x.s)}, ${fmt(x.w)} × ${fmt(x.h)}${x.e?", a "+fmt(x.e):""}`).join("\n"):"");try{await navigator.clipboard.writeText(t2);$("bCopy").textContent="Copiado"}catch(e){prompt("Copia el texto:",t2)}setTimeout(()=>$("bCopy").textContent="Copiar lista",1500)};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
+function renderEls(){$("ecnt").textContent=S.els.length;$("elist").innerHTML=S.els.length?S.els.map((x,i)=>`<div class="item"><span><b>${ET[x.t].n}</b> · ${WN[x.p]} · desde ${fmt(x.s)} · ${fmt(x.w)} × ${fmt(x.h)}${x.e?" · a "+fmt(x.e):""}</span><button class="sm" data-i="${i}">✕</button></div>`).join(""):"<div class='mut'>Sin aditamentos.</div>";document.querySelectorAll("#elist button").forEach(b=>b.onclick=()=>{S.els.splice(+b.dataset.i,1);change()})}
+function edef(){const t=ET[$("eT").value]||ET.ventana;$("eS").value="0";$("eW").value=show(t.w);$("eH").value=show(t.h);$("eD").value=show(t.d);$("eE").value=show(t.e)}
+$("eT").onchange=edef;
+$("eAdd").onclick=()=>{const w=toMM($("eW").value),h=toMM($("eH").value),d=toMM($("eD").value);if(!(w>20&&h>20&&d>5))return;S.els.push({id:S.nid++,t:$("eT").value,p:$("eP").value,s:Math.max(0,toMM($("eS").value)),w,h,d,e:Math.max(0,toMM($("eE").value))});change()};
+$("eClr").onclick=()=>{S.els=[];change()};
+/* foto */
+let img=null,pts=[],scl=null,ms=[],cx=$("ph").getContext("2d"),md="meas",org=null,trs=[],calOk=false;
+function drawPh(){const cv=$("ph");if(!img){cx.clearRect(0,0,cv.width,cv.height);return}
+ cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(img,0,0,cv.width,cv.height);
+ const dot=(p,c)=>{cx.fillStyle=c;cx.beginPath();cx.arc(p[0],p[1],6,0,7);cx.fill()},ln=(a,b,c)=>{cx.strokeStyle=c;cx.lineWidth=3;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()};
+ if(cal)ln(cal[0],cal[1],"#f5a623");
+ ms.forEach((m,i)=>{ln(m.a,m.b,"#1fbf75");dot(m.a,"#1fbf75");dot(m.b,"#1fbf75");cx.fillStyle="#fff";cx.strokeStyle="#000";cx.lineWidth=4;cx.font="bold 18px system-ui";const t=(i+1)+": "+fmt(m.mm),x=(m.a[0]+m.b[0])/2,y=(m.a[1]+m.b[1])/2-8;cx.strokeText(t,x,y);cx.fillText(t,x,y)});
+ if(org){dot(org,"#3b82f6");cx.fillStyle="#3b82f6";cx.font="bold 14px system-ui";cx.fillText("origen",org[0]+8,org[1]-8)}
+ trs.forEach(t=>{cx.strokeStyle="#a855f7";cx.lineWidth=3;cx.strokeRect(t.x,t.y,t.w,t.h);cx.fillStyle="#a855f7";cx.font="bold 15px system-ui";cx.fillText(ET[t.t].n,t.x+4,t.y+16)});
+ pts.forEach(p=>dot(p,"#f5a623"));
+ $("pres").innerHTML=ms.map((m,i)=>`<div class="item"><span>${i+1}. <b>${fmt(m.mm)}</b></span><span><button class="sm" data-k="W" data-i="${i}">→ Ancho del cuarto</button> <button class="sm" data-k="D" data-i="${i}">→ Largo</button> <button class="sm" data-k="H" data-i="${i}">→ Alto</button></span></div>`).join("");
+ document.querySelectorAll("#pres button").forEach(b=>b.onclick=()=>{S[b.dataset.k]=ms[+b.dataset.i].mm;renderUI();build();save()});
+}
+let cal=null;
+$("pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const cv=$("ph"),w=Math.min(1000,im.width);cv.width=w;cv.height=Math.round(w*im.height/im.width);img=im;pts=[];ms=[];trs=[];md="meas";phTex=null;pwarn("");autoFit();$("pmsg").textContent="Foto cargada y colocada sobre la pared "+WN[$("pPd").value||"N"]+", ajustada al ancho del cuarto (aproximado). Para más precisión escribe una medida conocida y marca sus extremos. Pulsa Ver en 3D.";drawPh();build()};const fr=new FileReader();fr.onload=()=>{im.src=fr.result};fr.readAsDataURL(f)};
+$("ph").onclick=e=>{if(!img)return;const cv=$("ph"),r=cv.getBoundingClientRect(),p=[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];if(md==="origin"){if(!scl){$("pmsg").textContent="Primero calibra con una medida conocida."}else{org=p;md="meas";build();$("pmsg").textContent="Origen marcado. La foto ya aparece sobre la pared en 3D. Pulsa Trazar y toca dos esquinas opuestas de un aditamento."}drawPh();return}
+ if(md==="trace"){if(!scl||!org){$("pmsg").textContent="Calibra y marca el origen antes de trazar.";md="meas";return}pts.push(p);if(pts.length===2){addTrace(pts[0],pts[1]);pts=[]}drawPh();return}
+ pts.push(p);
+ if(pts.length===2){const d=Math.hypot(pts[0][0]-pts[1][0],pts[0][1]-pts[1][1]);
+  if(!calOk&&$("pk").value.trim()){const k=toMM($("pk").value);if(!(k>0)){$("pmsg").textContent="Escribe primero la medida conocida y vuelve a marcar sus extremos.";pts=[];drawPh();return}scl=k/d;calOk=true;cal=[pts[0],pts[1]];$("pmsg").textContent="Calibrado. Marca los dos extremos de lo que quieras medir o traza aditamentos."}
+  else ms.push({a:pts[0],b:pts[1],mm:d*scl});pts=[]}
+ drawPh()};
+function addBox(x,y,w,h,t,silent){if(w<4||h<4||!ET[t])return;
+ const p=$("pPd").value||"N",wl=(p==="N"||p==="S")?S.W:S.D,wm=w*scl,hm=h*scl,off=(x-org[0])*scl,el=Math.max(0,(org[1]-(y+h))*scl),s=(p==="N"||p==="E")?off:wl-(off+wm);
+ trs.push({x,y,w,h,t});S.els.push({id:S.nid++,t,p,s:Math.max(0,s),w:wm,h:hm,d:ET[t].d,e:el});if(!silent)change()}
+function addTrace(a,b){addBox(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),$("pT").value)}
+let SM=null;
+(async()=>{try{if(typeof claude==="undefined")return;const s=await claude.use("sample");if(s&&(await s.limits()).images){SM=s;$("pAI").hidden=false}}catch(e){}})();
+$("pAI").onclick=async()=>{
+ if(!img){pwarn("Primero sube una foto.");return}
+ pwarn("");const bt=$("pAI");bt.disabled=true;$("pmsg").textContent="Analizando la foto con IA… puede tardar unos segundos.";
+ try{
+  const cv=document.createElement("canvas"),k=Math.min(1,1024/img.width);cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,"image/jpeg",.85));
+  const q='Analiza esta foto de una pared de cocina o habitación. Identifica solo los aditamentos que se vean con claridad y devuelve SOLO un JSON, sin texto adicional, con este formato: {"items":[{"type":"ventana","x":0.10,"y":0.20,"w":0.25,"h":0.40}]}. type debe ser uno de: ventana, puerta, refri (refrigerador), estufa (cocina u hornillas), fregadero, lavaplatos, campana, obst (columna, viga u otro obstáculo). x e y son la esquina superior izquierda del aditamento y w y h su ancho y alto, todos como fracción de 0 a 1 del ancho y del alto de la imagen, con el origen en la esquina superior izquierda. No inventes nada que no se vea. Máximo 12 elementos.';
+  const j=await SM.json(q,{images:[blob],modelTier:"default"});
+  const arr=Array.isArray(j)?j:(j&&j.items)||[];let n=0;const c0=$("ph");
+  arr.forEach(it=>{const t=String(it&&it.type||"").toLowerCase(),x=+it.x,y=+it.y,w=+it.w,h=+it.h;if(!ET[t]||!(w>.02&&h>.02)||!(x>=0&&y>=0)||x+w>1.02||y+h>1.02)return;addBox(x*c0.width,y*c0.height,w*c0.width,h*c0.height,t,true);n++});
+  change();drawPh();
+  $("pmsg").textContent=n?"La IA encontró "+n+" aditamento(s) y los agregó al cuarto. Revísalos en la lista y quita los que no sean. Las medidas dependen de la escala de la foto.":"La IA no encontró aditamentos claros en esta foto.";
+ }catch(e){pwarn(e&&e.code==="not_granted"?"No diste permiso para usar la IA.":"No se pudo analizar con IA ("+(e&&e.code||"error")+"). Puedes trazar a mano.");$("pmsg").textContent=""}
+ bt.disabled=false};
+$("pView").onclick=()=>{pwarn("");if(!img){pwarn("Primero sube una foto de la pared.");return}if(!scene){pwarn("Tu navegador no puede mostrar 3D. Prueba con Chrome o Edge actualizados.");return}if(!scl||!org)autoFit();build();focusWall($("pPd").value||"N");$("wrap").scrollIntoView({behavior:"smooth",block:"center"})};
+$("cDet").onchange=build;$("pShow").onchange=build;$("pPd").onchange=()=>{if(img&&!calOk){autoFit();drawPh()}build()};
+$("pOrg").onclick=()=>{if(!img||!scl){pwarn("Sube la foto primero.");return}md="origin";pts=[];$("pmsg").textContent="Toca la esquina izquierda de la pared, donde toca el piso."};
+$("pTr").onclick=()=>{if(!scl||!org){$("pmsg").textContent="Calibra y marca el origen antes de trazar.";return}md="trace";pts=[];$("pmsg").textContent="Toca dos esquinas opuestas del aditamento: "+ET[$("pT").value].n+"."};
+$("pMe").onclick=()=>{md="meas";pts=[];$("pmsg").textContent="Modo medir: marca dos puntos."};
+$("pCal").onclick=()=>{pts=[];ms=[];trs=[];md="meas";autoFit();build();$("pmsg").textContent="Escribe la medida conocida y marca sus dos extremos.";drawPh()};
+$("pClr").onclick=()=>{ms=[];pts=[];trs=[];drawPh()};
+try{const q=JSON.parse(localStorage.getItem("coc_in")||"[]");if(q.length){q.forEach(x=>S.items.push({id:S.nid++,t:x.t,p:x.p,w:x.w,h:x.h,d:x.d,e:x.e||0,n:x.n||0,f:x.f||"vidrio",nC:x.nC,nE:x.nE,sh:x.sh,bk:x.bk,m:x.m,tp:x.tp}));localStorage.removeItem("coc_in");save()}}catch(e){}
+edef();defaults();renderUI();init3d();
+</script>
+</body>
+</html>

@@ -32,17 +32,31 @@ tr.g td{background:var(--ok);font-weight:600;font-size:12px;text-transform:upper
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mut{color:var(--mut)}
 details summary{cursor:pointer;font-weight:600}.grid4{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 svg text{font-family:system-ui,sans-serif}
+.mod{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:8px;color:var(--tx)}
+.mod img{width:100%;height:90px;object-fit:cover;border-radius:8px}
+.mod span{font-size:12px;line-height:1.3;white-space:normal}
+.mod.sel{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+#w3{position:relative;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:linear-gradient(#e9eef5,#cfd8e3);touch-action:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #w3{background:linear-gradient(#1b2430,#10161e)}}
+#cv3{display:block;width:100%}
 </style>
 </head>
 <body>
 <header>
 <div style="display:flex;align-items:center;gap:12px"><img src="icons/icon-192.png" width="44" height="44" alt="DEGLO-MAX" style="border-radius:10px;flex:none">
 <h1>DEGLO-MAX · Gabinetes<small>Gabinetes de aluminio: perfiles, vidrio y herrajes</small></h1></div>
-<div style="display:flex;gap:10px;align-items:center"><a class="lnk" href="index.html">← Ventanas</a><div class="seg" id="units" style="width:170px"></div></div>
+<div style="display:flex;gap:10px;align-items:center"><a class="lnk" href="cocinas.html">Cocinas 3D →</a><a class="lnk" href="index.html">← Ventanas</a><div class="seg" id="units" style="width:170px"></div></div>
 </header>
 <main>
 <section class="card">
-<h2>Gabinete</h2>
+<h2>Modelo de gabinete</h2>
+<div class="row" id="mods" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+<button class="mod" data-m="tradicional"><img src="icons/modelo-tradicional.jpg" alt="Modelo tradicional"><b>Tradicional</b><span class="mut">Marco a 45°, 2 cuerpos, 4 puertas con vidrio oscuro y jaladeras de barra</span></button>
+<button class="mod" data-m="generico"><svg viewBox="0 0 120 70" width="100%" height="90" aria-hidden="true"><rect x="6" y="6" width="108" height="58" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><line x1="60" y1="6" x2="60" y2="64" stroke="currentColor" stroke-width="2"/><line x1="6" y1="35" x2="114" y2="35" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg><b>Genérico</b><span class="mut">Marco a tope, puertas abatibles o corredizas</span></button>
+<button class="mod" data-m="corredizo"><svg viewBox="0 0 120 70" width="100%" height="90" aria-hidden="true"><rect x="6" y="6" width="108" height="58" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="12" y="12" width="52" height="46" fill="none" stroke="currentColor" stroke-width="2"/><rect x="56" y="14" width="52" height="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg><b>Tradicional corredizo</b><span class="mut">Mismo marco a 45° con puertas corredizas sobre rieles. Variante, no viene de una foto</span></button>
+</div>
+<div hidden><select id="iM"><option value="generico">Genérico</option><option value="tradicional">Tradicional</option></select></div>
+<h2 style="margin-top:16px">Medidas y configuración</h2>
 <div class="row r3"><div><label>Ancho (<span class="u"></span>)</label><input id="iA" type="text" inputmode="text" autocomplete="off"></div>
 <div><label>Alto (<span class="u"></span>)</label><input id="iH" type="text" inputmode="text" autocomplete="off"></div>
 <div><label>Fondo (<span class="u"></span>)</label><input id="iF" type="text" inputmode="text" autocomplete="off"></div></div>
@@ -54,10 +68,18 @@ svg text{font-family:system-ui,sans-serif}
 <div class="row"><div><label>Relleno de puertas</label><select id="iFi"><option value="vidrio">Vidrio</option><option value="panel">Panel</option></select></div>
 <div><label>Entrepaños de</label><select id="iSh"><option value="vidrio">Vidrio</option><option value="panel">Panel</option></select></div></div>
 <label>Trasera</label><select id="iBk"><option value="ninguna">Sin trasera</option><option value="panel">Con panel trasero</option></select>
-<div class="acts"><button class="pri" id="bCopy">Copiar resumen</button><button id="bReset">Restablecer valores</button></div>
+<div class="acts"><button class="pri" id="bCopy">Copiar resumen</button><button id="bFoto">Cargar ejemplo de la foto</button><button id="bReset">Restablecer valores</button></div>
 </section>
 <section class="card">
 <h2>Vista frontal</h2><div id="svg"></div>
+<div class="acts"><button class="pri" id="b3d">Ver modelo 3D</button></div>
+<div id="p3d" hidden style="margin-top:12px">
+<div id="w3"><canvas id="cv3"></canvas></div>
+<div id="no3" class="warn" hidden>Tu navegador no puede mostrar 3D. Prueba con Chrome o Edge actualizados.</div>
+<div class="acts" style="margin-top:8px"><button class="sm" data-v="p">Perspectiva</button><button class="sm" data-v="f">Frontal</button><button class="sm" data-v="l">Lateral</button><button class="sm" data-v="t">Superior</button><label style="display:inline-flex;align-items:center;gap:6px;margin:0 0 0 6px"><input id="sD" type="checkbox" style="width:auto" checked> Mostrar puertas</label></div>
+<div class="mut" style="font-size:12px;margin-top:6px">Arrastra para girar. Rueda o pellizco para acercar. Sin puertas ves el marco, los entrepaños y la trasera.</div>
+<div id="hand" hidden style="margin-top:10px"><div class="row r3"><div><label>Tipo en la cocina</label><select id="sT"><option value="base">Bajo</option><option value="wall">Alto de pared</option><option value="tall">Columna</option></select></div><div><label>Pared</label><select id="sP"><option value="N">Norte</option><option value="S">Sur</option><option value="W">Oeste</option><option value="E">Este</option></select></div><div style="display:flex;align-items:end"><button id="bHand" style="width:100%">Agregar a Cocina 3D</button></div></div><div id="hmsg" class="mut" style="font-size:12px;margin-top:6px"></div></div>
+</div>
 <div id="out" style="margin-top:12px"></div>
 </section>
 <section class="card full">
@@ -67,6 +89,7 @@ svg text{font-family:system-ui,sans-serif}
 </section>
 </main>
 <div class="mut" style="text-align:center;font-size:12px;padding:0 0 18px">DEGLO-MAX · Gabinetes · prueba 1</div>
+<script src="three.min.js"></script>
 <script>
 const $=i=>document.getElementById(i);
 const gcd=(a,b)=>b?gcd(b,a%b):a;
@@ -75,7 +98,7 @@ const num=s=>{s=String(s).replace(/["\u201d\u2033]/g,"").replace(",",".").replac
 const UF={mm:1,cm:10,pulg:25.4};
 const PD={pw:["Ancho del perfil del marco",25.4],pd:["Ancho del perfil de puerta",20],hp:["Holgura de puerta",3],hE:["Holgura de entrepaño",3],enc:["Encaje del vidrio o panel (por lado)",8],tr:["Traslape de puertas corredizas",25],rl:["Descuento de alto en corredizas",30],h3:["Altura desde la que lleva 3 bisagras",1200],bar:["Largo de barra de perfil",6000],kerf:["Ancho de sierra",3]};
 const DP=()=>Object.fromEntries(Object.entries(PD).map(([k,v])=>[k,v[1]]));
-const DEF={unit:"pulg",A:"36",H:"30",F:"24",nC:1,nE:1,nP:2,tipo:"abatible",fill:"vidrio",shelf:"vidrio",back:"ninguna"};
+const DEF={unit:"pulg",A:"36",H:"30",F:"24",nC:1,nE:1,nP:2,tipo:"abatible",fill:"vidrio",shelf:"vidrio",back:"ninguna",modelo:"generico"};
 let S=Object.assign({},DEF,{P:DP()});
 try{const r=JSON.parse(localStorage.getItem("gab")||"null");if(r){Object.assign(S,r);S.P=Object.assign(DP(),r.P||{})}}catch(e){}
 const save=()=>{try{localStorage.setItem("gab",JSON.stringify(S))}catch(e){}};
@@ -83,7 +106,29 @@ const toMM=s=>num(s)*UF[S.unit];
 const show=mm=>S.unit==="pulg"?frac(mm).replace('"',""):S.unit==="cm"?String(+(mm/10).toFixed(1)):String(Math.round(mm));
 const fmt=mm=>S.unit==="pulg"?frac(mm):S.unit==="cm"?(mm/10).toFixed(1)+" cm":Math.round(mm)+" mm";
 /*CALC_START*/
+function calcT(c,p){
+ const{A,H,F,nC,nE,fill,shelf,back,tipo}=c,pw=p.pw,cw=(A-(nC+1)*pw)/nC,ch=H-2*pw,dep=F-2*pw,corr=tipo==="corrediza",nP=2,nD=nC*2,prof=[],pan=[],her=[];
+ const dw=corr?(cw+p.tr)/2:cw/2-p.hp,dh=corr?ch-p.rl:ch-p.hp;
+ prof.push(["Marco","Marco frontal: horizontal (corte a 45°)",2,A]);
+ prof.push(["Marco","Marco frontal: vertical (corte a 45°)",2,H]);
+ prof.push(["Marco","Marco trasero: horizontal (corte a 45°)",2,A]);
+ prof.push(["Marco","Marco trasero: vertical (corte a 45°)",2,H]);
+ prof.push(["Marco","Travesaño de fondo (esquinas)",4,dep]);
+ if(nC>1)prof.push(["Marco","Divisor vertical",nC-1,ch]);
+ if(corr)prof.push(["Puertas","Riel (superior e inferior)",2*nC,cw]);
+ prof.push(["Puertas","Marco de puerta: horizontal (corte a 45°)",2*nD,dw]);
+ prof.push(["Puertas","Marco de puerta: vertical (corte a 45°)",2*nD,dh]);
+ pan.push([fill==="vidrio"?"Vidrio de puerta (oscuro)":"Panel de puerta",nD,dw-2*p.pd+2*p.enc,dh-2*p.pd+2*p.enc]);
+ pan.push(["Panel lateral",2,dep,ch]);pan.push(["Panel superior",1,A-2*pw,dep]);pan.push(["Panel inferior",1,A-2*pw,dep]);
+ if(nE>0)pan.push([shelf==="vidrio"?"Vidrio de entrepaño":"Entrepaño",nC*nE,cw-p.hE,dep-p.hE]);
+ if(back==="panel")pan.push(["Panel trasero",1,A-2*pw+2*p.enc,ch+2*p.enc]);
+ if(corr){her.push(["Carretillas",nD*2]);her.push(["Tiradores embutidos",nD]);her.push(["Cierres con llave",nC])}
+ else{her.push(["Bisagras",nD*2]);her.push(["Jaladeras de barra",nD]);her.push(["Cierres de pestillo",nD*2])}
+ her.push(["Escuadras de esquina",8]);
+ return{prof,pan,her,cw,ch,dep,dw,dh,nP,nD};
+}
 function calc(c,p){
+ if(c.modelo==="tradicional")return calcT(c,p);
  const{A,H,F,nC,nE,tipo,fill,shelf,back}=c,pw=p.pw,cw=(A-(nC+1)*pw)/nC,ch=H-2*pw,dep=F-2*pw;
  const nP=tipo==="corrediza"?2:c.nP,nD=nC*nP,prof=[],pan=[],her=[];
  const dw=tipo==="corrediza"?(cw+p.tr)/2:cw/nP-p.hp,dh=tipo==="corrediza"?ch-p.rl:ch-p.hp;
@@ -111,7 +156,7 @@ function bars(prof,p){
  return{bins,big,util:bins.length?used/(bins.length*p.bar)*100:0};
 }
 /*CALC_END*/
-function read(){return{A:toMM(S.A),H:toMM(S.H),F:toMM(S.F),nC:Math.max(1,Math.min(8,+S.nC||1)),nE:Math.max(0,Math.min(8,+S.nE||0)),nP:+S.nP||1,tipo:S.tipo,fill:S.fill,shelf:S.shelf,back:S.back}}
+function read(){return{A:toMM(S.A),H:toMM(S.H),F:toMM(S.F),nC:Math.max(1,Math.min(8,+S.nC||1)),nE:Math.max(0,Math.min(8,+S.nE||0)),nP:S.modelo==="tradicional"?2:(+S.nP||1),tipo:S.tipo,fill:S.fill,shelf:S.shelf,back:S.back,modelo:S.modelo||"generico"}}
 function drawSvg(c,r){
  const{A,H,nC,nE}=c,pw=S.P.pw,m=Math.max(A,H)*.09,fs=Math.max(A,H)/32,cw=r.cw;let s="";
  s+=`<rect x="0" y="0" width="${A}" height="${H}" fill="var(--bg)" stroke="var(--g2)" stroke-width="${fs/8}"/>`;
@@ -133,6 +178,7 @@ function render(){
  const c=read(),p=S.P,out=$("out");
  document.querySelectorAll(".u").forEach(e=>e.textContent=S.unit);
  document.querySelectorAll("#units button").forEach(b=>b.classList.toggle("on",b.dataset.u===S.unit));
+ document.querySelectorAll(".mod").forEach(b=>b.classList.toggle("sel",b.dataset.m===(S.modelo==="tradicional"?(S.tipo==="corrediza"?"corredizo":"tradicional"):"generico")));
  if(!(c.A>0&&c.H>0&&c.F>0)){$("svg").innerHTML="";out.innerHTML="<div class='mut'>Ingresa ancho, alto y fondo.</div>";return}
  const r=calc(c,p);
  if(r.cw<=0||r.dw-2*p.pd<=0||r.dep<=0){$("svg").innerHTML="";out.innerHTML="<div class='warn'>Las medidas son demasiado pequeñas para esa cantidad de cuerpos o puertas.</div>";return}
@@ -145,15 +191,16 @@ function render(){
  const gp=bars=>{const m={};bars.items.forEach(l=>m[l]=(m[l]||0)+1);return Object.keys(m).map(Number).sort((a,b)=>b-a).map(l=>`${m[l]}×${fmt(l).replace(" ","\u00a0")}`).join(" + ")};
  h+=`<h2 style="margin-top:16px">Barras de perfil (${fmt(p.bar)})</h2>`+(b.big.length?`<div class="warn">${b.big.length} corte(s) son más largos que la barra.</div>`:"")+
   `<div class="mut" style="margin-bottom:6px">${b.bins.length} barra(s) · aprovechamiento ${b.util.toFixed(1)}%</div><div class="tw"><table>`+b.bins.map((x,i)=>`<tr><td>Barra ${i+1}</td><td>${gp(x)}</td><td class="n">sobra ${fmt(Math.max(0,x.rest))}</td></tr>`).join("")+`</table></div>`;
- out.innerHTML=h;save();
+ out.innerHTML=h;save();if(!$("p3d").hidden)build3d();
 }
 function summary(){
  const c=read(),r=calc(c,S.P),b=bars(r.prof,S.P);
  return`Gabinete ${fmt(c.A)} × ${fmt(c.H)} × ${fmt(c.F)} · ${c.nC} cuerpo(s) · ${r.nD} puerta(s) ${c.tipo}s\n\nPERFILES\n`+r.prof.map(x=>`${x[1]}: ${x[2]} × ${fmt(x[3])}`).join("\n")+`\n\nVIDRIO Y PANELES\n`+r.pan.map(x=>`${x[0]}: ${x[1]} × ${fmt(x[2])} × ${fmt(x[3])}`).join("\n")+`\n\nHERRAJES\n`+r.her.map(x=>`${x[0]}: ${x[1]}`).join("\n")+`\n\nBarras de ${fmt(S.P.bar)}: ${b.bins.length} (aprovechamiento ${b.util.toFixed(1)}%)`;
 }
+function lock(){const tr=S.modelo==="tradicional";$("iT").disabled=false;$("iP").disabled=tr||S.tipo==="corrediza"}
 function fill(){
  $("iA").value=S.A;$("iH").value=S.H;$("iF").value=S.F;$("iC").value=S.nC;$("iE").value=S.nE;$("iP").value=String(S.nP);$("iT").value=S.tipo;$("iFi").value=S.fill;$("iSh").value=S.shelf;$("iBk").value=S.back;
- $("iP").disabled=S.tipo==="corrediza";
+ $("iM").value=S.modelo||"generico";lock();
  $("params").innerHTML=Object.entries(PD).map(([k,v])=>`<div><label>${v[0]} (mm)</label><input type="number" step="any" data-k="${k}" value="${S.P[k]}"></div>`).join("");
  document.querySelectorAll("#params input").forEach(i=>i.oninput=()=>{S.P[i.dataset.k]=parseFloat(i.value)||0;render()});
 }
@@ -161,9 +208,87 @@ $("units").innerHTML=["mm","cm","pulg"].map(u=>`<button data-u="${u}">${u}</butt
 document.querySelectorAll("#units button").forEach(b=>b.onclick=()=>{const A=toMM(S.A),H=toMM(S.H),F=toMM(S.F);S.unit=b.dataset.u;S.A=show(A);S.H=show(H);S.F=show(F);fill();render()});
 [["iA","A"],["iH","H"],["iF","F"]].forEach(([i,k])=>$(i).oninput=e=>{S[k]=e.target.value;render()});
 [["iC","nC"],["iE","nE"]].forEach(([i,k])=>$(i).oninput=e=>{S[k]=e.target.value;render()});
-[["iT","tipo"],["iP","nP"],["iFi","fill"],["iSh","shelf"],["iBk","back"]].forEach(([i,k])=>$(i).onchange=e=>{S[k]=e.target.value;if(k==="tipo")$("iP").disabled=S.tipo==="corrediza";render()});
+[["iM","modelo"],["iT","tipo"],["iP","nP"],["iFi","fill"],["iSh","shelf"],["iBk","back"]].forEach(([i,k])=>$(i).onchange=e=>{S[k]=e.target.value;if(k==="tipo"||k==="modelo")lock();render()});
 $("bCopy").onclick=async()=>{const t=summary();try{await navigator.clipboard.writeText(t);$("bCopy").textContent="Copiado"}catch(e){prompt("Copia el texto:",t)}setTimeout(()=>$("bCopy").textContent="Copiar resumen",1500)};
+function loadFoto(){S=Object.assign({},DEF,{P:S.P},{unit:"pulg",A:"48",H:"24",F:"14",nC:2,nE:1,nP:2,tipo:"abatible",fill:"vidrio",shelf:"panel",back:"panel",modelo:"tradicional"})}
+$("bFoto").onclick=()=>{loadFoto();fill();render()};
+function loadCorr(){S=Object.assign({},DEF,{P:S.P},{unit:"pulg",A:"48",H:"24",F:"14",nC:1,nE:1,nP:2,tipo:"corrediza",fill:"vidrio",shelf:"panel",back:"panel",modelo:"tradicional"})}
+document.querySelectorAll(".mod").forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==="tradicional")loadFoto();else if(m==="corredizo")loadCorr();else S.modelo="generico";fill();render()});
 $("bReset").onclick=()=>{S=Object.assign({},DEF,{P:DP()});fill();render()};
+/*M3D_START*/
+let sc3,cm3,R3,gr3,d3=true;const V3={th:.6,ph:1.1,r:2500,t:[0,300,0]};
+function bx(w,h,d,col,op,x,y,z,ed){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:col,transparent:op<1,opacity:op}));m.position.set(x,y,z);if(ed)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0x3a4553})));return m}
+function build3d(){
+ if(!sc3)return;if(gr3)sc3.remove(gr3);gr3=new THREE.Group();
+ const c=read(),p=S.P;if(!(c.A>0&&c.H>0&&c.F>0))return;
+ const r=calc(c,p),{A,H,F,nC,nE}=c,pw=p.pw,cw=r.cw,AL=c.modelo==="tradicional"?0xf1f3f5:0xaab4bf;if(r.cw<=0||r.dep<=0)return;
+ if(c.modelo==="tradicional"){buildT(c,p,r);return}
+ const x0=i=>-A/2+pw+i*(cw+pw),zf=F/2-pw/2,zb=-F/2+pw/2,showD=$("sD").checked,corr=c.tipo==="corrediza",G=0x7ec8ee,PN=0xe7ebef;
+ const add=(...a)=>a.forEach(m=>gr3.add(m));
+ for(let i=0;i<=nC;i++){const x=-A/2+pw/2+i*(cw+pw);
+  add(bx(pw,H,pw,AL,1,x,H/2,zf,1),bx(pw,H,pw,AL,1,x,H/2,zb,1));
+  [pw/2,H-pw/2].forEach(y=>add(bx(pw,pw,r.dep,AL,1,x,y,0,1)))}
+ for(let i=0;i<nC;i++){const xc=x0(i)+cw/2;
+  [pw/2,H-pw/2].forEach(y=>[zf,zb].forEach(z=>add(bx(cw,pw,pw,AL,1,xc,y,z,1))));
+  for(let k=1;k<=nE;k++)add(bx(cw-p.hE,c.shelf==="vidrio"?6:16,r.dep-p.hE,c.shelf==="vidrio"?G:PN,c.shelf==="vidrio"?.5:1,xc,pw+k*r.ch/(nE+1),0,1));
+  if(c.back==="panel")add(bx(cw,r.ch,4,PN,1,xc,H/2,zb-pw/2+2,1));
+  if(showD){
+   if(corr)[pw+6,H-pw-6].forEach(y=>add(bx(cw,8,26,0x8993a0,1,xc,y,F/2+8,0)));
+   for(let d=0;d<r.nP;d++){
+    const w=r.dw,h=r.dh,pd=p.pd,dx=corr?x0(i)+d*(cw-w)+w/2:x0(i)+d*(cw/r.nP)+cw/r.nP/2,yc=H/2,zz=corr?F/2+pd/2+(d?pd+6:2):F/2+pd/2+2;
+    add(bx(pd,h,pd,AL,1,dx-w/2+pd/2,yc,zz,1),bx(pd,h,pd,AL,1,dx+w/2-pd/2,yc,zz,1),bx(w-2*pd,pd,pd,AL,1,dx,yc-h/2+pd/2,zz,1),bx(w-2*pd,pd,pd,AL,1,dx,yc+h/2-pd/2,zz,1));
+    add(bx(w-2*pd,h-2*pd,5,c.fill==="vidrio"?G:PN,c.fill==="vidrio"?.4:1,dx,yc,zz,0));
+    add(bx(10,Math.min(200,h*.25),12,0x333b45,1,dx+(d?-1:1)*(w/2-pd-8),yc,zz+pd/2+6,0))}}}
+ sc3.add(gr3);V3.t=[0,H*.45,0];d3=true;
+}
+function buildT(c,p,r){
+ const{A,H,F,nC,nE}=c,pw=p.pw,cw=r.cw,AL=0xf1f3f5,PN=0xdfe6ee,ch=r.ch,dep=r.dep,add=(...a)=>a.forEach(m=>gr3.add(m)),showD=$("sD").checked,corr=c.tipo==="corrediza";
+ [F/2-pw/2,-F/2+pw/2].forEach(z=>{add(bx(A,pw,pw,AL,1,0,pw/2,z,1),bx(A,pw,pw,AL,1,0,H-pw/2,z,1),bx(pw,H,pw,AL,1,-A/2+pw/2,H/2,z,1),bx(pw,H,pw,AL,1,A/2-pw/2,H/2,z,1))});
+ [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([i,j])=>add(bx(pw,pw,dep,AL,1,i*(A/2-pw/2),j<0?pw/2:H-pw/2,0,1)));
+ add(bx(6,ch,dep,PN,1,-A/2+pw/2,H/2,0,1),bx(6,ch,dep,PN,1,A/2-pw/2,H/2,0,1),bx(A-2*pw,6,dep,PN,1,0,H-pw/2,0,1),bx(A-2*pw,6,dep,PN,1,0,pw/2,0,1));
+ for(let i=1;i<nC;i++)add(bx(pw*1.4,ch,dep,AL,1,-A/2+pw+i*(cw+pw)-pw/2,H/2,0,1));
+ if(c.back==="panel")add(bx(A-2*pw,ch,4,PN,1,0,H/2,-F/2+2,1));
+ for(let i=0;i<nC;i++){const x0=-A/2+pw+i*(cw+pw);
+  for(let k=1;k<=nE;k++)add(bx(cw-p.hE,16,dep-p.hE,c.shelf==="vidrio"?0x7ec8ee:PN,c.shelf==="vidrio"?.5:1,x0+cw/2,pw+k*ch/(nE+1),0,1));
+  if(!showD)continue;
+  if(corr)[pw+4,H-pw-4].forEach(y=>add(bx(cw,8,24,0x8993a0,1,x0+cw/2,y,F/2-pw-6,0)));
+  for(let d=0;d<2;d++){
+   const w=r.dw,h=r.dh,pd=p.pd,yc=H/2,dx=corr?x0+d*(cw-w)+w/2:x0+d*cw/2+cw/4,zz=corr?F/2-pw-6+(d?-22:0):F/2-pd/2-2;
+   add(bx(pd,h,pd,AL,1,dx-w/2+pd/2,yc,zz,1),bx(pd,h,pd,AL,1,dx+w/2-pd/2,yc,zz,1),bx(w-2*pd,pd,pd,AL,1,dx,yc-h/2+pd/2,zz,1),bx(w-2*pd,pd,pd,AL,1,dx,yc+h/2-pd/2,zz,1));
+   add(bx(w-2*pd,h-2*pd,5,c.fill==="vidrio"?0x1b2a38:PN,c.fill==="vidrio"?.8:1,dx,yc,zz,0));
+   if(corr)add(bx(10,110,6,0x555d66,1,dx+(d?-1:1)*(w/2-pd-6),yc,zz+pd/2+3,0));
+   else{const bar=new THREE.Mesh(new THREE.CylinderGeometry(6,6,Math.min(260,h*.55),12),new THREE.MeshLambertMaterial({color:0xc9ced4}));bar.position.set(dx+(d?-1:1)*(w/2-pd-6),yc,zz+pd/2+14);gr3.add(bar)}}}
+ sc3.add(gr3);V3.t=[0,H*.45,0];d3=true;
+}
+function cam3(){const[tx,ty,tz]=V3.t;cm3.position.set(tx+V3.r*Math.sin(V3.ph)*Math.sin(V3.th),ty+V3.r*Math.cos(V3.ph),tz+V3.r*Math.sin(V3.ph)*Math.cos(V3.th));cm3.lookAt(tx,ty,tz)}
+function loop3(){if(!R3)return;if(d3&&!$("p3d").hidden){d3=false;cam3();R3.render(sc3,cm3)}requestAnimationFrame(loop3)}
+function size3(){if(!R3)return;const w=$("w3").clientWidth||600,h=Math.round(w*(w>560?.62:.9));R3.setSize(w,h,false);$("cv3").style.height=h+"px";cm3.aspect=w/h;cm3.updateProjectionMatrix();d3=true}
+function view3(k){const m=Math.max(read().A,read().H,read().F);V3.r=m*2.2;({p:()=>{V3.th=.6;V3.ph=1.1},f:()=>{V3.th=0;V3.ph=1.45},l:()=>{V3.th=Math.PI/2;V3.ph=1.45},t:()=>{V3.th=0;V3.ph=.01}})[k]();d3=true}
+function init3d(){
+ if(sc3||R3)return;
+ if(typeof THREE==="undefined"){$("no3").hidden=false;$("no3").textContent="No se pudo cargar el motor 3D.";return}
+ try{R3=new THREE.WebGLRenderer({canvas:$("cv3"),antialias:true,alpha:true})}catch(e){$("no3").hidden=false;return}
+ sc3=new THREE.Scene();cm3=new THREE.PerspectiveCamera(40,1.6,20,40000);
+ sc3.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.55);dl.position.set(1500,3000,2500);sc3.add(dl);
+ R3.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ const el=$("cv3"),P=new Map();
+ el.addEventListener("pointerdown",e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY])});
+ el.addEventListener("pointerup",e=>P.delete(e.pointerId));el.addEventListener("pointercancel",e=>P.delete(e.pointerId));
+ el.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);
+  if(P.size===1){V3.th-=(e.clientX-o[0])*.008;V3.ph=Math.min(1.5,Math.max(.01,V3.ph-(e.clientY-o[1])*.008))}
+  else if(P.size===2){const q=[...P.entries()].find(([k])=>k!==e.pointerId)[1],d0=Math.hypot(o[0]-q[0],o[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);V3.r=Math.min(30000,Math.max(200,V3.r*d0/Math.max(d1,1)))}
+  P.set(e.pointerId,[e.clientX,e.clientY]);d3=true});
+ el.addEventListener("wheel",e=>{e.preventDefault();V3.r=Math.min(30000,Math.max(200,V3.r*(e.deltaY>0?1.1:.9)));d3=true},{passive:false});
+ window.addEventListener("resize",size3);size3();view3("p");build3d();loop3();
+}
+$("b3d").onclick=()=>{const p=$("p3d");p.hidden=!p.hidden;$("b3d").textContent=p.hidden?"Ver modelo 3D":"Ocultar modelo 3D";if(!p.hidden){init3d();size3();build3d();view3("p")}};
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view3(b.dataset.v));
+$("sD").onchange=build3d;
+if(/github\.io$|^localhost$/.test(location.hostname)){$("hand").hidden=false;
+ $("bHand").onclick=()=>{const c=read(),r=calc(c,S.P),t=$("sT").value;
+  try{const q=JSON.parse(localStorage.getItem("coc_in")||"[]");q.push({t,p:$("sP").value,w:c.A,h:c.H,d:c.F,e:t==="wall"?1400:0,n:Math.min(6,r.nD),f:c.fill,nC:c.nC,nE:c.nE,sh:c.shelf,bk:c.back,m:c.modelo,tp:c.tipo});localStorage.setItem("coc_in",JSON.stringify(q));
+   $("hmsg").innerHTML='Agregado. <a class="lnk" href="cocinas.html">Abrir Cocinas 3D →</a>'}catch(e){$("hmsg").textContent="No se pudo guardar."}}}
+/*M3D_END*/
 fill();render();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
