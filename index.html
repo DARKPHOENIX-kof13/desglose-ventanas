@@ -31,6 +31,7 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-
 button{padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
 button.on,button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
 .warn{background:var(--warn);color:var(--warnt);border-radius:10px;padding:9px 12px;font-size:13px}
+#ohub:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
 .tw{overflow-x:auto}
 #inst:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -59,6 +60,10 @@ body.pv #pv{display:block;max-width:1000px;margin:auto;padding:16px}
 <section class="card full noprint" id="inst" hidden>
 <div><b>Instala DEGLO-MAX en tu dispositivo</b><div class="mut" id="iMsg" style="font-size:13px">Se abre desde la pantalla de inicio, funciona sin internet y se actualiza sola.</div></div>
 <div class="acts" style="margin:0"><button class="pri" id="iBtn" hidden>Instalar app</button><a id="iApk" hidden style="text-decoration:none"><button>Descargar APK (Android)</button></a><button id="iX" aria-label="Cerrar">Ahora no</button></div>
+</section>
+<section class="card full noprint" id="ohub" hidden>
+<div><b>OfficeHub</b> · documentos, hojas de cálculo, presentaciones y PDF<div class="mut" style="font-size:13px">App aparte de DEGLO-MAX, para instalar en tu PC o en tu teléfono. También funciona sin internet.</div></div>
+<div class="acts" style="margin:0"><a href="officehub/#instalar" style="text-decoration:none"><button class="pri">Descargar OfficeHub</button></a><button id="ohX">Ahora no</button></div>
 </section>
 <section class="card noprint">
 <h2>Hueco</h2>
@@ -119,7 +124,7 @@ body.pv #pv{display:block;max-width:1000px;margin:auto;padding:16px}
 <div id="gOut" style="margin-top:12px"></div>
 </section>
 </main>
-<div class="mut noprint" style="text-align:center;font-size:12px;padding:0 0 18px">DEGLO-MAX · versión 21</div>
+<div class="mut noprint" style="text-align:center;font-size:12px;padding:0 0 18px">DEGLO-MAX · versión 22</div>
 <div id="pv"></div>
 <script src="jspdf.umd.min.js"></script>
 <script>
@@ -381,6 +386,7 @@ gId("gCmp").onclick=gCmp;gId("gGo").onclick=gRun;gId("gPdf").onclick=gPdf;
 gSet();gFill();
 
 params();render();
+(function(){const b=document.getElementById("ohub");try{if(localStorage.getItem("ohub_x")==="1")return}catch(e){}b.hidden=false;document.getElementById("ohX").onclick=()=>{b.hidden=true;try{localStorage.setItem("ohub_x","1")}catch(e){}}})();
 (function(){
  const $$=i=>document.getElementById(i),inst=$$("inst"),btn=$$("iBtn"),apk=$$("iApk"),msg=$$("iMsg"),ua=navigator.userAgent;
  const standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone;
