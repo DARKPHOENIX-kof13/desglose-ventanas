@@ -1,5 +1,5 @@
 // Sube el número de versión cada vez que publiques cambios.
-const V='officehub-v1';
+const V='officehub-v2';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('officehub-')&&n!==V).map(n=>caches.delete(n)))).then(()=>self.clients.claim()));});
